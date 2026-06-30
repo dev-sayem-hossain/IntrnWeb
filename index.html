@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Internship Portal | Innovative IT Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#c6c6cd",
+                    "surface-container-low": "#0d1c2d",
+                    "surface": "#051424",
+                    "surface-container-high": "#1c2b3c",
+                    "on-background": "#d4e4fa",
+                    "surface-variant": "#273647",
+                    "inverse-primary": "#565e74",
+                    "surface-container-highest": "#273647",
+                    "secondary": "#d2bbff",
+                    "on-primary": "#283044",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary": "#003731",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "inverse-surface": "#d4e4fa",
+                    "on-secondary": "#3f008e",
+                    "outline-variant": "#45464d",
+                    "on-secondary-fixed": "#25005a",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "on-primary-fixed": "#131b2e",
+                    "on-error": "#690005",
+                    "surface-dim": "#051424",
+                    "tertiary": "#3cddc7",
+                    "surface-container": "#122131",
+                    "on-surface": "#d4e4fa",
+                    "inverse-on-surface": "#233143",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "tertiary-fixed": "#62fae3",
+                    "surface-container-lowest": "#010f1f",
+                    "surface-bright": "#2c3a4c",
+                    "tertiary-container": "#001c18",
+                    "surface-tint": "#bec6e0",
+                    "secondary-container": "#6001d1",
+                    "on-tertiary-fixed": "#00201c",
+                    "on-tertiary-container": "#009182",
+                    "background": "#051424",
+                    "primary-fixed-dim": "#bec6e0",
+                    "primary": "#bec6e0",
+                    "on-primary-container": "#798098",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#dae2fd",
+                    "error": "#ffb4ab",
+                    "secondary-fixed": "#eaddff",
+                    "on-secondary-container": "#c9aeff",
+                    "primary-container": "#0f172a",
+                    "tertiary-fixed-dim": "#3cddc7",
+                    "outline": "#909097"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(60, 221, 199, 0.4);
+            transform: translateY(-4px);
+        }
+        .text-gradient-teal {
+            background: linear-gradient(135deg, #3cddc7 0%, #d2bbff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #3cddc7 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary-gradient:hover {
+            box-shadow: 0 0 20px rgba(60, 221, 199, 0.4);
+            transform: scale(1.02);
+        }
+        .inner-glow-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+        .roadmap-line {
+            background: linear-gradient(180deg, rgba(60, 221, 199, 0.1) 0%, #3cddc7 50%, rgba(60, 221, 199, 0.1) 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[calc(100%-48px)] max-w-container-max rounded-xl bg-surface/15 backdrop-blur-xl border border-white/10 shadow-[0_20_50px_rgba(0,0,0,0.3)] z-50 flex justify-between items-center px-8 py-4">
+<div class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Innovative IT Solutions</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Team</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Portfolio</a>
+<a class="font-body-md text-body-md text-tertiary font-semibold" href="#">Internship</a>
+</div>
+<button class="btn-primary-gradient px-6 py-2.5 rounded-lg text-white font-semibold">Get Started</button>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center pt-32 overflow-hidden">
+
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<span class="inline-block font-label-mono text-label-mono text-tertiary mb-6 px-3 py-1 bg-tertiary/10 rounded-full border border-tertiary/20 uppercase tracking-widest">Enrollment Open 2024</span>
+<h1 class="font-display text-display text-white mb-8">Launch Your <br/><span class="text-gradient-teal italic">Career in Tech</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">Join the elite training ground where theory meets world-class engineering. Accelerate your professional growth through immersive projects and mentorship.</p>
+<div class="flex gap-4">
+<button class="btn-primary-gradient px-8 py-4 rounded-xl text-white font-bold text-lg flex items-center gap-2">
+                        Apply Now
+                        <span class="material-symbols-outlined">trending_flat</span>
+</button>
+<button class="inner-glow-border glass-card px-8 py-4 rounded-xl text-white font-bold text-lg">View Tracks</button>
+</div>
+</div>
+<div class="relative hidden lg:block">
+<div class="glass-card p-1 rounded-3xl overflow-hidden aspect-square relative shadow-2xl">
+<img class="w-full h-full object-cover rounded-[22px]" data-alt="A cinematic, high-quality digital rendering of a futuristic tech workspace. The scene features a sleek glass desk with holographic UI elements hovering above it. Transparent monitors display complex code in teal and violet. Soft atmospheric lighting illuminates the room in deep navy and cyber-teal tones, creating a professional yet visionary internship recruitment mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1C3QlM4QsLwKTgvuOiUQUVPaKBWVv23yto4nuhTx2QvRzmOOb3CIRWHazsPTigogThq4fuzUmzYFbckPT6ejr5f1i1RsbwSv3t4vxYn9Y5SEccBLzlUqu4zf4jvFcHJXgvByI4-vSZ482kZ0iiSWQ5PWN6lP5wjsscTbUMAtC33qnAJDCraIWGP0Zd_oHp_5M8juw2nNslAZMuzjODERlpCXTr4YRUDoWMRYiZ4lMCTMwBZUoPKS7iiChGVi5SJHE4zsJmagbrwFO"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-60"></div>
+</div>
+<!-- Floating Stats -->
+<div class="absolute -bottom-8 -left-8 glass-card p-6 rounded-2xl animate-bounce" style="animation-duration: 4s;">
+<p class="font-label-mono text-tertiary text-xs">SUCCESS RATE</p>
+<h3 class="font-headline-md text-white">94%</h3>
+<p class="text-[10px] text-on-surface-variant">Hire after Internship</p>
+</div>
+<div class="absolute -top-8 -right-8 glass-card p-6 rounded-2xl animate-pulse">
+<p class="font-label-mono text-secondary text-xs">CURRENT COHORT</p>
+<h3 class="font-headline-md text-white">2.5k+</h3>
+<p class="text-[10px] text-on-surface-variant">Global Applicants</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Application Journey -->
+<section class="py-32 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Application Journey</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Four simple steps to join our next engineering cohort.</p>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-start gap-8 relative">
+<div class="absolute top-1/2 left-0 w-full h-[1px] bg-outline-variant/30 hidden md:block -translate-y-1/2 z-0"></div>
+<!-- Step 1 -->
+<div class="flex-1 w-full relative z-10">
+<div class="glass-card p-8 rounded-2xl text-center group">
+<div class="w-16 h-16 bg-surface-variant rounded-full flex items-center justify-center mx-auto mb-6 border border-white/10 group-hover:bg-tertiary/20 group-hover:border-tertiary/50 transition-all">
+<span class="material-symbols-outlined text-tertiary">gavel</span>
+</div>
+<h4 class="font-headline-md text-lg text-white mb-2">1. Rules</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Read and accept the program guidelines and requirements.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex-1 w-full relative z-10">
+<div class="glass-card p-8 rounded-2xl text-center group">
+<div class="w-16 h-16 bg-surface-variant rounded-full flex items-center justify-center mx-auto mb-6 border border-white/10 group-hover:bg-tertiary/20 group-hover:border-tertiary/50 transition-all">
+<span class="material-symbols-outlined text-tertiary">description</span>
+</div>
+<h4 class="font-headline-md text-lg text-white mb-2">2. Form</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Submit your professional details and track preference.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex-1 w-full relative z-10">
+<div class="glass-card p-8 rounded-2xl text-center group">
+<div class="w-16 h-16 bg-surface-variant rounded-full flex items-center justify-center mx-auto mb-6 border border-white/10 group-hover:bg-tertiary/20 group-hover:border-tertiary/50 transition-all">
+<span class="material-symbols-outlined text-tertiary">quiz</span>
+</div>
+<h4 class="font-headline-md text-lg text-white mb-2">3. Exam</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Complete a 45-minute technical assessment for your track.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex-1 w-full relative z-10">
+<div class="glass-card p-8 rounded-2xl text-center group">
+<div class="w-16 h-16 bg-surface-variant rounded-full flex items-center justify-center mx-auto mb-6 border border-white/10 group-hover:bg-tertiary/20 group-hover:border-tertiary/50 transition-all">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+</div>
+<h4 class="font-headline-md text-lg text-white mb-2">4. Decision</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Receive your offer and start your onboarding process.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Internship Tracks -->
+<section class="py-32">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-16">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Choose Your Track</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg">We offer specialized programs across the entire technology stack. Select the path that aligns with your ambition.</p>
+</div>
+<div class="hidden md:flex gap-4 mb-4">
+<span class="font-label-mono text-sm text-tertiary">12 Tracks Available</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Track Card Template Loop-ish -->
+<script>
+                    const tracks = [
+                        { name: 'Web Dev', icon: 'code', desc: 'Modern frontend ecosystems' },
+                        { name: 'UI/UX', icon: 'palette', desc: 'User-centric design systems' },
+                        { name: 'AI', icon: 'psychology', desc: 'Neural networks & ML' },
+                        { name: 'Cloud', icon: 'cloud', desc: 'AWS & Azure architecture' },
+                        { name: 'Cyber', icon: 'security', desc: 'Security & Pen-testing' },
+                        { name: 'Data', icon: 'database', desc: 'Analytics & Pipeline eng' },
+                        { name: 'Mobile', icon: 'smartphone', desc: 'iOS & Android native' },
+                        { name: 'Backend', icon: 'terminal', desc: 'Scalable system logic' },
+                        { name: 'PM', icon: 'account_tree', desc: 'Product lifecycle management' },
+                        { name: 'DevOps', icon: 'settings_suggest', desc: 'CI/CD & Automation' },
+                        { name: 'QA', icon: 'bug_report', desc: 'Automated testing suites' },
+                        { name: 'Blockchain', icon: 'hub', desc: 'DeFi & Web3 solutions' }
+                    ];
+
+                    document.write(tracks.map(track => `
+                        <div class="glass-card p-6 rounded-2xl flex flex-col group h-full">
+                            <div class="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                                <span class="material-symbols-outlined text-tertiary">${track.icon}</span>
+                            </div>
+                            <h3 class="font-headline-md text-xl text-white mb-2">${track.name}</h3>
+                            <p class="font-body-md text-sm text-on-surface-variant mb-6 flex-grow">${track.desc}</p>
+                            <button class="w-full py-3 rounded-lg border border-white/10 font-bold text-sm hover:bg-tertiary hover:text-on-tertiary transition-all">Apply Now</button>
+                        </div>
+                    `).join(''));
+                </script>
+</div>
+</div>
+</section>
+<!-- Roadmap Timeline -->
+<section class="py-32 bg-surface-container">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<h2 class="font-headline-lg text-headline-lg text-white mb-16 text-center">3-Month Program Roadmap</h2>
+<div class="relative">
+<!-- Vertical Line -->
+<div class="absolute left-1/2 -translate-x-1/2 top-0 h-full w-[2px] roadmap-line opacity-20 hidden md:block"></div>
+<div class="space-y-24">
+<!-- Month 1 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="flex-1 md:text-right md:pr-12">
+<h3 class="font-headline-md text-2xl text-tertiary mb-2">Month 1: Orientation</h3>
+<p class="text-on-surface-variant max-w-md ml-auto">Onboarding into company culture, environment setup, and foundational workshops on our internal toolsets and coding standards.</p>
+</div>
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface border-4 border-tertiary flex items-center justify-center shadow-[0_0_20px_rgba(60,221,199,0.3)]">
+<span class="text-white font-bold">01</span>
+</div>
+<div class="flex-1 md:pl-12"></div>
+</div>
+<!-- Month 2 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="flex-1 md:pr-12"></div>
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface border-4 border-secondary flex items-center justify-center shadow-[0_0_20px_rgba(210,187,255,0.3)]">
+<span class="text-white font-bold">02</span>
+</div>
+<div class="flex-1 md:pl-12">
+<h3 class="font-headline-md text-2xl text-secondary mb-2">Month 2: Execution</h3>
+<p class="text-on-surface-variant max-w-md">Assigned to a live project team. Contribute to real-world codebases, attend stand-ups, and receive weekly 1-on-1 mentor reviews.</p>
+</div>
+</div>
+<!-- Month 3 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="flex-1 md:text-right md:pr-12">
+<h3 class="font-headline-md text-2xl text-tertiary mb-2">Month 3: Certification</h3>
+<p class="text-on-surface-variant max-w-md ml-auto">Final capstone project presentation, performance evaluation, and professional certification ceremony with career pathing.</p>
+</div>
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface border-4 border-tertiary flex items-center justify-center shadow-[0_0_20px_rgba(60,221,199,0.3)]">
+<span class="text-white font-bold">03</span>
+</div>
+<div class="flex-1 md:pl-12"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Program Rules -->
+<section class="py-32">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Program Rules</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">We maintain a standard of excellence to ensure a premium learning experience.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Rule 1 -->
+<div class="glass-card p-8 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary mb-6 text-4xl">schedule</span>
+<h4 class="font-headline-md text-xl text-white mb-3">Duration</h4>
+<p class="font-body-md text-on-surface-variant">The program spans exactly 12 weeks of intensive, full-time engagement with flexible working hours.</p>
+</div>
+<!-- Rule 2 -->
+<div class="glass-card p-8 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary mb-6 text-4xl">distance</span>
+<h4 class="font-headline-md text-xl text-white mb-3">Virtual</h4>
+<p class="font-body-md text-on-surface-variant">A fully remote-first experience supported by high-fidelity collaborative digital workspaces and tools.</p>
+</div>
+<!-- Rule 3 -->
+<div class="glass-card p-8 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary mb-6 text-4xl">lock</span>
+<h4 class="font-headline-md text-xl text-white mb-3">Confidentiality</h4>
+<p class="font-body-md text-on-surface-variant">All project details and client information are protected under a strict non-disclosure agreement.</p>
+</div>
+<!-- Rule 4 -->
+<div class="glass-card p-8 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary mb-6 text-4xl">groups</span>
+<h4 class="font-headline-md text-xl text-white mb-3">Team First</h4>
+<p class="font-body-md text-on-surface-variant">Collaboration is mandatory. Peer reviews and pair programming sessions occur at least twice weekly.</p>
+</div>
+<!-- Rule 5 -->
+<div class="glass-card p-8 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary mb-6 text-4xl">verified</span>
+<h4 class="font-headline-md text-xl text-white mb-3">Quality</h4>
+<p class="font-body-md text-on-surface-variant">Code must meet our rigorous internal linting and architectural standards before merging into production.</p>
+</div>
+<!-- Rule 6 -->
+<div class="glass-card p-8 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary mb-6 text-4xl">military_tech</span>
+<h4 class="font-headline-md text-xl text-white mb-3">Recognition</h4>
+<p class="font-body-md text-on-surface-variant">Outstanding performers are fast-tracked for full-time roles and receive specialized commendations.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Large CTA -->
+<section class="py-32 relative overflow-hidden">
+
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
+<div class="glass-card p-16 rounded-[40px] text-center border-white/20">
+<h2 class="font-display text-headline-lg text-white mb-6">Ready to Innovate?</h2>
+<p class="font-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">Applications are processed on a rolling basis. The sooner you apply, the better your chances of securing a spot in your preferred track.</p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+<button class="btn-primary-gradient px-12 py-5 rounded-2xl text-white font-extrabold text-xl shadow-2xl">Apply to Program</button>
+<button class="px-12 py-5 rounded-2xl bg-white/5 border border-white/10 text-white font-bold text-lg hover:bg-white/10 transition-colors">Download Syllabus</button>
+</div>
+<div class="mt-12 flex items-center justify-center gap-8 grayscale opacity-50">
+<span class="font-label-mono text-xs">OFFICIAL PARTNER:</span>
+<span class="font-headline-md text-sm">GITHUB</span>
+<span class="font-headline-md text-sm">MICROSOFT</span>
+<span class="font-headline-md text-sm">AMAZON</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-margin-desktop bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="max-w-container-max mx-auto grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="col-span-2 md:col-span-1">
+<div class="font-headline-md text-headline-md font-bold text-on-surface mb-6">Innovative IT Solutions</div>
+<p class="text-on-surface-variant text-sm mb-6 max-w-xs">Building the next generation of digital infrastructure through education and excellence.</p>
+</div>
+<div>
+<h5 class="text-tertiary font-bold mb-6">Solutions</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Cloud Infrastructure</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Cybersecurity</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">AI Development</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-tertiary font-bold mb-6">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Careers</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Press</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-tertiary font-bold mb-6">Legal</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto mt-20 pt-8 border-t border-outline-variant/10 flex justify-between items-center">
+<p class="text-on-surface-variant text-sm">© 2024 Innovative IT Solutions. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-white" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface-variant hover:text-white" href="#"><span class="material-symbols-outlined">share</span></a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for cards spotlight effect
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                card.style.background = `radial-gradient(600px circle at ${x}px ${y}px, rgba(60, 221, 199, 0.05), transparent 40%)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.background = 'rgba(255, 255, 255, 0.05)';
+            });
+        });
+    </script>
+</body></html>
